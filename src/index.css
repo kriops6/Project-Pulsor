@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Global Font Definition --- */
+html,
+body,
+#root {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Keep this if you want the main app container to handle scrolling */
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  /* This will be the only theme applied now */
+  @apply bg-gray-50 text-gray-900 transition-colors duration-300;
+}
+
+/* --- Base Text Size for Body --- */
+body.text-medium {
+  font-size: 1rem; /* Default/medium size */
+  line-height: 1.5; /* Standard line height */
+}
+
+/* --- Small Text Size --- */
+body.text-small {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+}
+
+/* --- Large Text Size --- */
+body.text-large {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.6;
+}
+
+/* Removed all theme-specific body classes as light theme is now default */
+
+/* --- Custom Animations (for Profile.js and Sidebar logo) --- */
+@keyframes pulse-border {
+  0% {
+    border-color: #D1D5DB; /* gray-300 */
+  }
+  50% {
+    border-color: #FFFFFF; /* white */
+  }
+  100% {
+    border-color: #D1D5DB;
+  }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 2s infinite alternate;
+}
+
+/* --- New Atom Animation Keyframes --- */
+
+/* Nucleus glow/pulse */
+@keyframes nucleus-glow {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Orbit rotation */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Electron subtle pulse/movement */
+@keyframes electron-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Apply animations to SVG elements */
+.nucleus-glow {
+  animation: nucleus-glow 3s ease-in-out infinite alternate;
+}
+
+.orbit-group {
+  transform-box: fill-box; /* Important for rotating around own center */
+  transform-origin: center;
+}
+
+.orbit-spin {
+  animation: orbit-spin linear infinite;
+  transform-origin: center; /* Ensure rotation is around the center of the ellipse */
+}
+
+.electron-on-path {
+  /* This class will be used to position the electron on the ellipse */
+  /* The actual movement along the path is handled by the parent group's rotation */
+  animation: electron-pulse 1.5s ease-in-out infinite alternate;
+  transform-origin: center; /* Ensure electron scales from its own center */
+}
+
+/* Add any other global styles you have */
